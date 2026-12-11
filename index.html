@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dorian X · Content Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ======================= TOP BAR ======================= -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">DX</div>
+      <div class="brand-text">
+        <h1>Dorian X <span>Content Planner</span></h1>
+        <p class="brand-sub">Plan releases · arrange your Instagram grid</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Search posts, captions…" />
+      </div>
+
+      <select id="filterType" class="sel" title="Filter by format">
+        <option value="all">All formats</option>
+        <option value="post">Post</option>
+        <option value="carousel">Carousel</option>
+        <option value="reel">Reel</option>
+        <option value="story">Story</option>
+      </select>
+
+      <select id="filterStatus" class="sel" title="Filter by status">
+        <option value="all">All statuses</option>
+        <option value="idea">Idea</option>
+        <option value="draft">Draft</option>
+        <option value="scheduled">Scheduled</option>
+        <option value="published">Published</option>
+      </select>
+
+      <button id="btnLab" class="btn btn-soft" title="Generate content ideas with Jev">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M18 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z"/></svg>
+        Idea Lab
+      </button>
+
+      <button id="btnAdd" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M12 5v14M5 12h14"/></svg>
+        New post
+      </button>
+
+      <button id="btnMore" class="btn btn-ghost" title="Data">⋯</button>
+      <div class="menu" id="moreMenu">
+        <button data-act="export">Export JSON (planner + ideas)</button>
+        <button data-act="import">Import JSON</button>
+        <button data-act="sort">Sort grid by date</button>
+        <button data-act="clearGrid">Empty grid preview</button>
+        <button data-act="reset" class="danger">Reset demo data</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================= LAYOUT ======================= -->
+  <main class="layout">
+    <!-- ---------- CALENDAR ---------- -->
+    <section class="calendar-pane">
+      <div class="cal-head">
+        <div class="cal-nav">
+          <button id="btnPrev" class="icon-btn" title="Previous month">
+            <svg viewBox="0 0 24 24" class="ic"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <h2 id="monthLabel">Month</h2>
+          <button id="btnNext" class="icon-btn" title="Next month">
+            <svg viewBox="0 0 24 24" class="ic"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+          <button id="btnToday" class="btn btn-soft">Today</button>
+        </div>
+        <div class="legend">
+          <span class="lg lg-idea">Idea</span>
+          <span class="lg lg-draft">Draft</span>
+          <span class="lg lg-scheduled">Scheduled</span>
+          <span class="lg lg-published">Published</span>
+        </div>
+      </div>
+
+      <div class="weekdays">
+        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+      </div>
+
+      <div id="calendar" class="calendar"></div>
+      <p class="hint">
+        Drag a post to another day to reschedule · click a day to add · drag a post onto the
+        grid on the right to place it in your feed preview · <b>hover a post for 2 seconds</b> to open
+        its stage sliders (each stage has its own little due date).
+      </p>
+    </section>
+
+    <!-- ---------- INSTAGRAM GRID PREVIEW ---------- -->
+    <aside class="grid-pane">
+      <div class="ig-card">
+        <div class="ig-header">
+          <div class="ig-avatar">DX</div>
+          <div class="ig-meta">
+            <div class="ig-user">
+              dorianx
+              <svg viewBox="0 0 24 24" class="ic ig-verified"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+            </div>
+            <div class="ig-stats">
+              <div><b id="statPosts">0</b><span>posts</span></div>
+              <div><b>12.4k</b><span>followers</span></div>
+              <div><b>318</b><span>following</span></div>
+            </div>
+          </div>
+          <button id="btnShuffle" class="icon-btn" title="Shuffle grid">
+            <svg viewBox="0 0 24 24" class="ic"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+          </button>
+        </div>
+
+        <div class="ig-bio">
+          <b>DORIAN X</b> — music · first single <i>Respirarte</i> out soon 🎧<br />
+          <span class="ig-link">dorianx.music</span>
+        </div>
+
+        <div class="ig-tabs">
+          <span class="active">POSTS</span><span>REELS</span><span>TAGGED</span>
+        </div>
+
+        <div id="igGrid" class="ig-grid" aria-label="Instagram grid preview"></div>
+
+        <div class="tray">
+          <div class="tray-head">
+            <h3>Not in grid</h3>
+            <span id="trayCount" class="pill">0</span>
+          </div>
+          <div id="tray" class="tray-items">
+            <p class="tray-empty">Everything is placed in the grid. New posts land here — drag one into the grid above.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ======================= EDITOR MODAL ======================= -->
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modalTitle">New post</h3>
+        <button class="icon-btn" id="btnCloseModal">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <label class="field">
+          <span>Title</span>
+          <input id="fTitle" type="text" placeholder="e.g. Respirarte — lyric video teaser" />
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Format</span>
+            <select id="fType">
+              <option value="post">Post</option>
+              <option value="carousel">Carousel</option>
+              <option value="reel">Reel</option>
+              <option value="story">Story</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Status</span>
+            <select id="fStatus">
+              <option value="idea">Idea</option>
+              <option value="draft">Draft</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="published">Published</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Publish date</span>
+            <input id="fDate" type="date" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Caption</span>
+          <textarea id="fCaption" rows="3" placeholder="Write the caption, hashtags…"></textarea>
+        </label>
+
+        <div class="field">
+          <span>Media</span>
+          <div class="media-row">
+            <div class="media-preview" id="fMediaPreview"></div>
+            <div class="media-actions">
+              <input type="file" id="fFile" accept="image/*" hidden />
+              <button class="btn btn-soft" id="btnPickFile">Upload image</button>
+              <input id="fMediaUrl" type="text" placeholder="…or paste image URL" />
+              <button class="btn btn-ghost" id="btnClearMedia">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span>Accent color (used when there is no image)</span>
+          <input id="fColor" type="color" value="#7c5cff" />
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn btn-danger" id="btnDelete">Delete</button>
+        <div class="spacer"></div>
+        <button class="btn btn-ghost" id="btnCancel">Cancel</button>
+        <button class="btn btn-primary" id="btnSave">Save post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= STAGE SLIDER POPOVER ======================= -->
+  <div class="stage-pop" id="stagePop" hidden>
+    <div class="stage-pop-head">
+      <div class="pop-lights">
+        <i class="led led-stage" id="popLedStage"></i>
+        <i class="led led-time" id="popLedTime"></i>
+      </div>
+      <b class="pop-title"></b>
+      <button class="icon-btn pop-close" id="popClose" title="Close">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="stage-rows" id="stageRows"></div>
+    <div class="stage-pop-foot">
+      <span><i class="led" style="--led:#2fd39a"></i> on time</span>
+      <span><i class="led" style="--led:#ffb020"></i> due in ≤ 2 days</span>
+      <span><i class="led" style="--led:#ff5b6b"></i> overdue</span>
+      <span><i class="led" style="--led:#6c748c"></i> no dates</span>
+    </div>
+  </div>
+
+  <!-- ======================= IDEA LAB (JEV) ======================= -->
+  <div class="modal-backdrop" id="labModal" hidden>
+    <div class="modal lab-modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3>Idea Lab <span class="lab-badge">Jev · probabilistic</span></h3>
+        <button class="icon-btn" id="labClose">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="lab-body">
+        <div class="lab-controls">
+          <label class="field">
+            <span>Brief — the feeling, the vibes, your own order (free text)</span>
+            <textarea id="labBrief" rows="6" placeholder="e.g. This song gives vibes of love like when you are so in love with that person — but implicitly it is more about love in general, love to the feminine itself, more than a person…&#10;&#10;You can also state your own order: 'First clips, second coded animated videos, third …'"></textarea>
+          </label>
+
+          <div class="lab-grid4">
+            <label class="field"><span>Pieces of content</span><input id="labCount" type="number" min="1" max="30" value="6" /></label>
+            <label class="field"><span>From</span><input id="labFrom" type="date" /></label>
+            <label class="field"><span>To</span><input id="labTo" type="date" /></label>
+            <label class="field"><span>Release date (optional)</span><input id="labRelease" type="date" /></label>
+          </div>
+
+          <div class="field">
+            <span>Categories to draw from</span>
+            <div class="cat-chips" id="labCats"></div>
+          </div>
+
+          <div class="lab-actions">
+            <button class="btn btn-primary" id="labGenerate">Generate with Jev</button>
+            <span class="lab-status" id="labStatus">Jev scores the whole catalog against your brief — calibrated probabilities, no text generation.</span>
+          </div>
+
+          <details class="lab-settings">
+            <summary>Jev settings</summary>
+            <div class="lab-grid2">
+              <label class="field"><span>Model</span><input id="labModel" type="text" /></label>
+              <label class="field"><span>API key (stored on this machine only)</span><input id="labKey" type="password" placeholder="apikey_…" /></label>
+            </div>
+            <button class="btn btn-soft" id="labTest" type="button">Test connection</button>
+          </details>
+        </div>
+
+        <div class="lab-results" id="labResults">
+          <p class="lab-empty">Your arrangement appears here: the probability Jev gives each content type for every slot, the style it picks, and the best days inside your date range.</p>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <div class="spacer"></div>
+        <button class="btn btn-ghost" id="labCancel">Close</button>
+        <button class="btn btn-primary" id="labAddAll" disabled>Add plan to calendar &amp; grid</button>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="importFile" accept="application/json" hidden />
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="config.local.js"></script>
+  <script src="content-catalog.js"></script>
+  <script src="jev.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

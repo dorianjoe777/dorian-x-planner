@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "artist": "Dorian X",
+  "updatedAt": "2026-11-22",
+  "stageDefinitions": [
+    { "id": "idea", "label": "Idea", "order": 1 },
+    { "id": "script", "label": "Script / Lyrics", "order": 2 },
+    { "id": "visual", "label": "Visual Design", "order": 3 },
+    { "id": "production", "label": "Production / Generation", "order": 4 },
+    { "id": "editing", "label": "Editing", "order": 5 },
+    { "id": "review", "label": "Review / Approval", "order": 6 },
+    { "id": "scheduled", "label": "Scheduled", "order": 7 },
+    { "id": "published", "label": "Published", "order": 8 }
+  ],
+  "ideas": [
+    {
+      "id": "respirarte-lyric-video-mv",
+      "title": "Respirarte — Lyric Video [m/v]",
+      "release": "Respirarte",
+      "song": "Respirarte",
+      "artist": "Dorian X",
+      "type": "Lyric video",
+      "isFirstRelease": true,
+      "createdAt": "2026-11-22",
+      "status": "reference-collected",
+      "tags": ["lyric-video", "first-single", "opus-5.5", "pixel-art", "retro-web", "kinetic-typography"],
+      "reference": {
+        "label": "motionvideo.xyz — \"LINE GO UP [m/v]\" (pixel-art line-chart lyric video)",
+        "url": "https://motionvideo.xyz/videos/anjmaxx-54da10",
+        "thumbnail": "assets/thumbs/respirarte-line-go-up.png"
+      },
+      "tooling": {
+        "model": "Opus 5.5",
+        "purpose": "Generate a small lyric video for the Respirarte release using the reference prompt below"
+      },
+      "referencePrompt": "PROJECT: Lyric video for \"Respirarte\" — first single by Dorian X.\nTarget tool: Opus 5.5. Duration: 20–30 seconds. Purpose: teaser lyric video for the release announcement.\n\nVISUAL STYLE (match the reference: https://motionvideo.xyz/videos/anjmaxx-54da10 — \"LINE GO UP [m/v]\"):\n- Retro pixel-art / MS-Paint sticker aesthetic on a pale mint graph-paper grid, slightly rotated off-axis, with photocopy grain and a soft vignette.\n- Huge chunky stacked display type filling the frame (e.g. RES / PIR / ARTE), alternating black and hot-pink fills with hard offset drop shadows in pink and blue.\n- Fake retro web/UI chrome: pixel sticker labels like \"[m/v]\" and a \"2x\" speed badge, a hand-drawn line-chart axis at the bottom with month ticks (jan, feb, mar, apr) and a year marker (2026), tiny typewriter annotations (\"it can go up\", \"jan: #728\"), and a mock player bar at the very bottom: play triangle, speed readout \"1.81v\", timestamp \"0:12 / 0:20\", yellow progress bar, \"HQ\" badge.\n\nCORE MOTIF (adapt to Respirarte = \"I breathe\"):\n- A single hand-drawn line that rises from bottom-left to top-right across the frame, drawn on beat like a breath/bloom curve — it is both a rising chart and a breathing wave.\n- 2–3 small pixel-art sticker characters (boy + girl, oversized fits, baggy pants) riding the rising line like a skateboard, leaning into the curve.\n- A yellow \"you are here\" dot that travels along the line in sync with the music, leaving the line drawn behind it.\n\nLYRICS & TYPOGRAPHY:\n- Lyrics appear as kinetic typography, one phrase at a time, stacked and pixel-styled, snapping in on the beat with slight overshoot, in Spanish.\n- LYRICS TO ANIMATE (paste the final Respirarte lyrics here):\n  [ PASTE LYRICS HERE ]\n- Keep words legible at phone size; max 3–5 words on screen at once.\n\nMOTION & EDIT:\n- Camera: subtle push-in to 2x zoom on the chorus, then snap back; slight camera shake on beat hits.\n- Line and dot animate in time with the music; characters bob with the beat.\n- End frame: title \"RESPIRARTE\" + \"DORIAN X\" + release date, with the yellow dot parked at the top of the line.\n\nFORMAT & DELIVERABLES:\n1. Main lyric video: 1080x1920 (9:16) for TikTok/Reels/Shorts, 20–30 s.\n2. Square 1080x1080 cut for Instagram feed.\n3. Thumbnail still: the stacked \"RESPIRARTE\" title frame with the rising line and characters, high contrast, readable when very small.\n\nDO NOT: glossy 3D renders, stock-photo look, generic AI shimmer. Keep it handmade, pixelated, sticker-like, playful and slightly chaotic like early-2000s web graphics.",
+      "stages": {
+        "idea": 100,
+        "script": 20,
+        "visual": 15,
+        "production": 0,
+        "editing": 0,
+        "review": 0,
+        "scheduled": 0,
+        "published": 0
+      },
+      "notes": [
+        {
+          "date": "2026-11-22",
+          "text": "Reference prompt stored for Opus 5.5. Reference clip: https://motionvideo.xyz/videos/anjmaxx-54da10 — pixel-art characters riding a rising line chart, graph-paper bg, chunky offset type, fake player chrome. Thumbnail saved at assets/thumbs/respirarte-line-go-up.png. Next: paste final Respirarte lyrics into the prompt, then generate."
+        }
+      ]
+    }
+  ]
+}

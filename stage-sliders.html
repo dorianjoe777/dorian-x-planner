@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dorian X — Content Stage Planner</title>
+<style>
+  :root {
+    --bg: #0e1116;
+    --panel: #161b23;
+    --panel-2: #1c2430;
+    --text: #e8edf4;
+    --muted: #8b98a8;
+    --pink: #ff4d9d;
+    --cyan: #35d6e8;
+    --yellow: #ffd23f;
+    --green: #4ade80;
+    --line: #2a3441;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
+      var(--bg);
+    background-size: 28px 28px, 28px 28px, auto;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 28px 20px 60px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header h1 {
+    margin: 0;
+    font-size: 30px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 900;
+  }
+  header h1 .x { color: var(--pink); text-shadow: 3px 3px 0 var(--cyan); }
+  header p { color: var(--muted); margin: 6px 0 0; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin: 22px 0 26px;
+  }
+  button {
+    font: inherit; font-weight: 600; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 10px;
+    background: var(--panel-2); color: var(--text);
+    padding: 9px 16px;
+    transition: transform .08s ease, background .15s ease;
+  }
+  button:hover { background: #243040; transform: translateY(-1px); }
+  button.primary { background: var(--pink); border-color: var(--pink); color: #fff; }
+  button.primary:hover { background: #ff6cae; }
+  .status { color: var(--muted); font-size: 13px; align-self: center; }
+
+  /* Idea cards */
+  .idea {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 26px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  .idea-head { display: flex; gap: 18px; flex-wrap: wrap; }
+  .thumb {
+    width: 168px; height: 168px; object-fit: cover;
+    border-radius: 10px; border: 1px solid var(--line);
+    background: #000;
+  }
+  .idea-meta { flex: 1; min-width: 260px; }
+  .idea-meta h2 { margin: 0 0 6px; font-size: 21px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .badge {
+    font-size: 11px; letter-spacing: .5px; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 999px;
+    background: rgba(53,214,232,.12); color: var(--cyan);
+    border: 1px solid rgba(53,214,232,.35);
+  }
+  .badge.pink { background: rgba(255,77,157,.12); color: var(--pink); border-color: rgba(255,77,157,.35); }
+  .badge.yellow { background: rgba(255,210,63,.12); color: var(--yellow); border-color: rgba(255,210,63,.35); }
+  .links a {
+    color: var(--cyan); font-size: 14px; text-decoration: none;
+    border-bottom: 1px dotted rgba(53,214,232,.5);
+    margin-right: 14px; display: inline-block;
+  }
+  .links a:hover { color: var(--pink); border-color: var(--pink); }
+
+  /* Overall progress */
+  .overall { margin: 18px 0 6px; }
+  .overall-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .overall-row b { color: var(--text); }
+  .bar { height: 10px; border-radius: 999px; background: var(--panel-2); overflow: hidden; }
+  .bar > i {
+    display: block; height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    border-radius: 999px; transition: width .2s ease;
+  }
+
+  /* Sliders */
+  .stages { margin-top: 18px; display: grid; gap: 12px; }
+  .stage {
+    display: grid;
+    grid-template-columns: 190px 1fr 52px;
+    align-items: center; gap: 14px;
+  }
+  .stage label { font-size: 14px; color: var(--text); }
+  .stage label small { display: block; color: var(--muted); font-size: 11px; }
+  .stage output {
+    text-align: right; font-variant-numeric: tabular-nums;
+    font-size: 13px; font-weight: 700; color: var(--cyan);
+  }
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 8px; border-radius: 999px;
+    background: var(--panel-2); outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--pink); border: 3px solid #fff;
+    cursor: pointer; box-shadow: 0 2px 8px rgba(255,77,157,.5);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--pink); border: 3px solid #fff; cursor: pointer;
+  }
+
+  /* Prompt */
+  details.prompt {
+    margin-top: 18px; background: var(--panel-2);
+    border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px;
+  }
+  details.prompt summary {
+    cursor: pointer; font-weight: 700; font-size: 14px;
+    text-transform: uppercase; letter-spacing: .6px; color: var(--yellow);
+    list-style: none;
+  }
+  details.prompt summary::before { content: "▸ "; }
+  details.prompt[open] summary::before { content: "▾ "; }
+  .prompt-body {
+    margin: 12px 0; padding: 14px;
+    background: #0c1016; border-radius: 8px;
+    white-space: pre-wrap; font-family: Consolas, "Courier New", monospace;
+    font-size: 12.5px; line-height: 1.55; color: #cfe3d8;
+    max-height: 380px; overflow-y: auto;
+  }
+  .prompt-tools { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* Notes */
+  .notes { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 12px; }
+  .notes h4 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); }
+  .note { font-size: 13.5px; color: var(--muted); margin: 6px 0; line-height: 1.5; }
+  .note b { color: var(--cyan); font-weight: 600; }
+
+  /* Add idea form */
+  .add {
+    background: var(--panel); border: 1px dashed var(--line);
+    border-radius: var(--radius); padding: 20px;
+  }
+  .add h3 { margin: 0 0 14px; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .field label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .7px; color: var(--muted); margin-bottom: 5px; }
+  .field input, .field textarea, .field select {
+    width: 100%; font: inherit; color: var(--text);
+    background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 8px; padding: 9px 11px;
+  }
+  .field textarea { min-height: 74px; resize: vertical; }
+  .add .toolbar { margin: 16px 0 0; }
+  .empty { color: var(--muted); text-align: center; padding: 30px; }
+  footer { margin-top: 34px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+  footer code { background: var(--panel-2); padding: 2px 6px; border-radius: 5px; color: var(--cyan); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>DORIAN <span class="x">X</span> — Content Stage Planner</h1>
+    <p>Sliders to track every stage of each content idea for the music releases.</p>
+  </header>
+
+  <div class="toolbar">
+    <button class="primary" id="btnExport">⬇ Export ideas.json</button>
+    <button id="btnImport">⬆ Import ideas.json</button>
+    <button id="btnReload">↻ Reload from data/ideas.json</button>
+    <span class="status" id="dataStatus"></span>
+    <input type="file" id="fileInput" accept=".json,application/json" hidden>
+  </div>
+
+  <main id="ideas"></main>
+
+  <section class="add">
+    <h3>＋ Store a new content idea</h3>
+    <div class="form-grid">
+      <div class="field"><label>Title</label><input id="f-title" placeholder="e.g. Respirarte — Behind the scenes reel"></div>
+      <div class="field"><label>Release</label><input id="f-release" placeholder="e.g. Respirarte"></div>
+      <div class="field"><label>Type</label>
+        <select id="f-type">
+          <option>Lyric video</option><option>Music video</option><option>Reel / TikTok</option>
+          <option>Behind the scenes</option><option>Cover art</option><option>Announcement post</option>
+          <option>Live performance</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field"><label>Reference URL</label><input id="f-url" placeholder="https://..."></div>
+      <div class="field"><label>Tool / Model</label><input id="f-tool" placeholder="e.g. Opus 5.5"></div>
+      <div class="field"><label>Tags (comma separated)</label><input id="f-tags" placeholder="lyric-video, teaser"></div>
+      <div class="field" style="grid-column: 1 / -1;"><label>Reference prompt / notes</label><textarea id="f-prompt" placeholder="Paste the generation prompt or idea notes here..."></textarea></div>
+    </div>
+    <div class="toolbar">
+      <button class="primary" id="btnAdd">Save idea</button>
+      <span class="status" id="addStatus"></span>
+    </div>
+  </section>
+
+  <footer>
+    Data source of truth: <code>data/ideas.json</code>. Slider changes are saved in this browser (localStorage);
+    use <b>Export ideas.json</b> to write them back to the file. Opened directly from disk (file://)? Then the page
+    starts from the built-in snapshot — use a local server (e.g. <code>npx serve</code>) or Import/Export to sync.
+    Schema documented in <code>README-DATA.md</code>.
+  </footer>
+</div>
+
+<script>
+/* Fallback snapshot — mirrors data/ideas.json (used when opened via file:// where fetch is blocked). */
+const SNAPSHOT = {
+  version: 1,
+  artist: "Dorian X",
+  stageDefinitions: [
+    { id: "idea", label: "Idea", order: 1 },
+    { id: "script", label: "Script / Lyrics", order: 2 },
+    { id: "visual", label: "Visual Design", order: 3 },
+    { id: "production", label: "Production / Generation", order: 4 },
+    { id: "editing", label: "Editing", order: 5 },
+    { id: "review", label: "Review / Approval", order: 6 },
+    { id: "scheduled", label: "Scheduled", order: 7 },
+    { id: "published", label: "Published", order: 8 }
+  ],
+  ideas: [{
+    id: "respirarte-lyric-video-mv",
+    title: "Respirarte — Lyric Video [m/v]",
+    release: "Respirarte",
+    song: "Respirarte",
+    artist: "Dorian X",
+    type: "Lyric video",
+    isFirstRelease: true,
+    createdAt: "2026-11-22",
+    status: "reference-collected",
+    tags: ["lyric-video", "first-single", "opus-5.5", "pixel-art", "retro-web", "kinetic-typography"],
+    reference: {
+      label: "motionvideo.xyz — \"LINE GO UP [m/v]\" (pixel-art line-chart lyric video)",
+      url: "https://motionvideo.xyz/videos/anjmaxx-54da10",
+      thumbnail: "assets/thumbs/respirarte-line-go-up.png"
+    },
+    tooling: {
+      model: "Opus 5.5",
+      purpose: "Generate a small lyric video for the Respirarte release using the reference prompt below"
+    },
+    referencePrompt: `PROJECT: Lyric video for "Respirarte" — first single by Dorian X.
+Target tool: Opus 5.5. Duration: 20–30 seconds. Purpose: teaser lyric video for the release announcement.
+
+VISUAL STYLE (match the reference: https://motionvideo.xyz/videos/anjmaxx-54da10 — "LINE GO UP [m/v]"):
+- Retro pixel-art / MS-Paint sticker aesthetic on a pale mint graph-paper grid, slightly rotated off-axis, with photocopy grain and a soft vignette.
+- Huge chunky stacked display type filling the frame (e.g. RES / PIR / ARTE), alternating black and hot-pink fills with hard offset drop shadows in pink and blue.
+- Fake retro web/UI chrome: pixel sticker labels like "[m/v]" and a "2x" speed badge, a hand-drawn line-chart axis at the bottom with month ticks (jan, feb, mar, apr) and a year marker (2026), tiny typewriter annotations ("it can go up", "jan: #728"), and a mock player bar at the very bottom: play triangle, speed readout "1.81v", timestamp "0:12 / 0:20", yellow progress bar, "HQ" badge.
+
+CORE MOTIF (adapt to Respirarte = "I breathe"):
+- A single hand-drawn line that rises from bottom-left to top-right across the frame, drawn on beat like a breath/bloom curve — it is both a rising chart and a breathing wave.
+- 2–3 small pixel-art sticker characters (boy + girl, oversized fits, baggy pants) riding the rising line like a skateboard, leaning into the curve.
+- A yellow "you are here" dot that travels along the line in sync with the music, leaving the line drawn behind it.
+
+LYRICS & TYPOGRAPHY:
+- Lyrics appear as kinetic typography, one phrase at a time, stacked and pixel-styled, snapping in on the beat with slight overshoot, in Spanish.
+- LYRICS TO ANIMATE (paste the final Respirarte lyrics here):
+  [ PASTE LYRICS HERE ]
+- Keep words legible at phone size; max 3–5 words on screen at once.
+
+MOTION & EDIT:
+- Camera: subtle push-in to 2x zoom on the chorus, then snap back; slight camera shake on beat hits.
+- Line and dot animate in time with the music; characters bob with the beat.
+- End frame: title "RESPIRARTE" + "DORIAN X" + release date, with the yellow dot parked at the top of the line.
+
+FORMAT & DELIVERABLES:
+1. Main lyric video: 1080x1920 (9:16) for TikTok/Reels/Shorts, 20–30 s.
+2. Square 1080x1080 cut for Instagram feed.
+3. Thumbnail still: the stacked "RESPIRARTE" title frame with the rising line and characters, high contrast, readable when very small.
+
+DO NOT: glossy 3D renders, stock-photo look, generic AI shimmer. Keep it handmade, pixelated, sticker-like, playful and slightly chaotic like early-2000s web graphics.`,
+    stages: { idea: 100, script: 20, visual: 15, production: 0, editing: 0, review: 0, scheduled: 0, published: 0 },
+    notes: [{
+      date: "2026-11-22",
+      text: "Reference prompt stored for Opus 5.5. Reference clip: https://motionvideo.xyz/videos/anjmaxx-54da10 — pixel-art characters riding a rising line chart, graph-paper bg, chunky offset type, fake player chrome. Thumbnail saved at assets/thumbs/respirarte-line-go-up.png. Next: paste final Respirarte lyrics into the prompt, then generate."
+    }]
+  }]
+};
+
+const STORAGE_KEY = "dorian-x-planner-ideas-v1";
+let state = null;
+let sourceLabel = "";
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function normalize(data) {
+  if (!data || !Array.isArray(data.ideas)) data = JSON.parse(JSON.stringify(SNAPSHOT));
+  if (!Array.isArray(data.stageDefinitions) || !data.stageDefinitions.length) data.stageDefinitions = SNAPSHOT.stageDefinitions;
+  data.ideas.forEach((idea) => {
+    idea.stages = idea.stages || {};
+    data.stageDefinitions.forEach((s) => {
+      if (typeof idea.stages[s.id] !== "number") idea.stages[s.id] = 0;
+    });
+  });
+  return data;
+}
+
+function saveLocal() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function overall(idea) {
+  const defs = state.stageDefinitions;
+  const sum = defs.reduce((a, s) => a + (idea.stages[s.id] || 0), 0);
+  return Math.round(sum / defs.length);
+}
+
+function render() {
+  const root = $("#ideas");
+  if (!state.ideas.length) {
+    root.innerHTML = '<div class="empty">No ideas yet — store the first one below.</div>';
+    return;
+  }
+  root.innerHTML = state.ideas.map((idea) => {
+    const ref = idea.reference || {};
+    const tool = idea.tooling || {};
+    const tags = (idea.tags || []).map((t) => `<span class="badge">${esc(t)}</span>`).join("");
+    const notes = (idea.notes || []).map((n) => `<div class="note"><b>${esc(n.date)}</b> — ${esc(n.text)}</div>`).join("");
+    const sliders = state.stageDefinitions.map((s) => {
+      const v = idea.stages[s.id];
+      return `
+        <div class="stage">
+          <label>${esc(s.label)}<small>stage ${s.order}</small></label>
+          <input type="range" min="0" max="100" step="5" value="${v}"
+                 data-idea="${esc(idea.id)}" data-stage="${esc(s.id)}"
+                 style="background: linear-gradient(90deg, var(--pink) ${v}%, var(--panel-2) ${v}%);">
+          <output id="out-${esc(idea.id)}-${esc(s.id)}">${v}%</output>
+        </div>`;
+    }).join("");
+    return `
+      <article class="idea" data-id="${esc(idea.id)}">
+        <div class="idea-head">
+          ${ref.thumbnail ? `<img class="thumb" src="${esc(ref.thumbnail)}" alt="${esc(idea.title)} thumbnail"
+               onerror="this.style.display='none'">` : ""}
+          <div class="idea-meta">
+            <h2>${esc(idea.title)}</h2>
+            <div class="links">
+              ${ref.url ? `<a href="${esc(ref.url)}" target="_blank" rel="noopener">▶ Reference video</a>` : ""}
+              ${tool.model ? `<span class="badge yellow">Tool: ${esc(tool.model)}</span>` : ""}
+            </div>
+            <div class="badges">
+              <span class="badge pink">${esc(idea.release || "no release")}</span>
+              <span class="badge">${esc(idea.type || "content")}</span>
+              ${idea.isFirstRelease ? '<span class="badge yellow">first release</span>' : ""}
+              ${tags}
+            </div>
+          </div>
+        </div>
+
+        <div class="overall">
+          <div class="overall-row"><span>Overall progress</span><b id="ov-${esc(idea.id)}">${overall(idea)}%</b></div>
+          <div class="bar"><i id="ovbar-${esc(idea.id)}" style="width:${overall(idea)}%"></i></div>
+        </div>
+
+        <div class="stages">${sliders}</div>
+
+        ${idea.referencePrompt ? `
+        <details class="prompt" open>
+          <summary>Reference prompt for ${esc(tool.model || "AI video")} — click to expand</summary>
+          <div class="prompt-body" id="prompt-${esc(idea.id)}">${esc(idea.referencePrompt)}</div>
+          <div class="prompt-tools">
+            <button class="primary" data-copy="${esc(idea.id)}">⧉ Copy prompt</button>
+            ${ref.url ? `<button data-openref="${esc(ref.url)}">Open reference video</button>` : ""}
+          </div>
+        </details>` : ""}
+
+        ${notes ? `<div class="notes"><h4>Notes</h4>${notes}</div>` : ""}
+      </article>`;
+  }).join("");
+
+  root.querySelectorAll('input[type="range"]').forEach((el) => {
+    el.addEventListener("input", () => {
+      const idea = state.ideas.find((i) => i.id === el.dataset.idea);
+      if (!idea) return;
+      const v = Number(el.value);
+      idea.stages[el.dataset.stage] = v;
+      el.style.background = `linear-gradient(90deg, var(--pink) ${v}%, var(--panel-2) ${v}%)`;
+      $(`#out-${el.dataset.idea}-${el.dataset.stage}`).textContent = v + "%";
+      const ov = overall(idea);
+      $(`#ov-${idea.id}`).textContent = ov + "%";
+      $(`#ovbar-${idea.id}`).style.width = ov + "%";
+      saveLocal();
+    });
+  });
+
+  root.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const idea = state.ideas.find((i) => i.id === btn.dataset.copy);
+      try {
+        await navigator.clipboard.writeText(idea.referencePrompt);
+        btn.textContent = "✓ Copied!";
+      } catch (e) {
+        btn.textContent = "Select the text above & copy manually";
+      }
+      setTimeout(() => (btn.textContent = "⧉ Copy prompt"), 2000);
+    });
+  });
+
+  root.querySelectorAll("[data-openref]").forEach((btn) => {
+    btn.addEventListener("click", () => window.open(btn.dataset.openref, "_blank", "noopener"));
+  });
+}
+
+function exportJson() {
+  const data = JSON.stringify(state, null, 2);
+  const blob = new Blob([data], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ideas.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  $("#dataStatus").textContent = "Exported ideas.json — move it into data/ to update the store.";
+}
+
+async function loadData() {
+  try {
+    const res = await fetch("data/ideas.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    state = normalize(await res.json());
+    sourceLabel = "loaded live from data/ideas.json";
+    const local = localStorage.getItem(STORAGE_KEY);
+    if (local) {
+      // Slider progress saved in this browser wins over the file.
+      try {
+        const saved = JSON.parse(local);
+        saved.ideas?.forEach((si) => {
+          const fi = state.ideas.find((i) => i.id === si.id);
+          if (fi && si.stages) fi.stages = { ...fi.stages, ...si.stages };
+        });
+        sourceLabel += " (+ saved slider progress)";
+      } catch (e) {}
+    }
+  } catch (e) {
+    const local = localStorage.getItem(STORAGE_KEY);
+    state = normalize(local ? JSON.parse(local) : SNAPSHOT);
+    sourceLabel = local ? "restored from this browser's saved data" : "built-in snapshot (open via a local server for live file data)";
+  }
+  $("#dataStatus").textContent = sourceLabel;
+  render();
+}
+
+$("#btnExport").addEventListener("click", exportJson);
+$("#btnReload").addEventListener("click", loadData);
+$("#btnImport").addEventListener("click", () => $("#fileInput").click());
+$("#fileInput").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      state = normalize(JSON.parse(reader.result));
+      saveLocal();
+      render();
+      $("#dataStatus").textContent = "imported " + file.name;
+    } catch (err) {
+      $("#dataStatus").textContent = "Could not read that JSON file.";
+    }
+  };
+  reader.readAsText(file);
+});
+
+$("#btnAdd").addEventListener("click", () => {
+  const title = $("#f-title").value.trim();
+  if (!title) { $("#addStatus").textContent = "A title is required."; return; }
+  const stages = {};
+  state.stageDefinitions.forEach((s) => (stages[s.id] = s.id === "idea" ? 100 : 0));
+  const prompt = $("#f-prompt").value.trim();
+  const url = $("#f-url").value.trim();
+  const tool = $("#f-tool").value.trim();
+  state.ideas.unshift({
+    id: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") + "-" + Date.now().toString(36),
+    title,
+    release: $("#f-release").value.trim(),
+    type: $("#f-type").value,
+    createdAt: new Date().toISOString().slice(0, 10),
+    tags: $("#f-tags").value.split(",").map((t) => t.trim()).filter(Boolean),
+    reference: url ? { url } : {},
+    tooling: tool ? { model: tool } : {},
+    referencePrompt: prompt,
+    stages,
+    notes: []
+  });
+  saveLocal();
+  render();
+  ["f-title", "f-release", "f-url", "f-tool", "f-tags", "f-prompt"].forEach((id) => ($("#" + id).value = ""));
+  $("#addStatus").textContent = "Idea saved — don't forget Export ideas.json to write it to the file.";
+});
+
+loadData();
+</script>
+</body>
+</html>
