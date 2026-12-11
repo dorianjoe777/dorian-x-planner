@@ -88,6 +88,33 @@
     } catch (e) {
       toast("Storage is full — try smaller images or export your data.");
     }
+    mirror();
+  }
+  /* second copy in data/planner.json (written by server.js), so a cleared browser cannot lose the planner */
+  let mirrorTimer = null;
+  function mirror() {
+    clearTimeout(mirrorTimer);
+    mirrorTimer = setTimeout(() => {
+      fetch("/api/planner", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ savedAt: new Date().toISOString(), posts: state.posts, gridOrder: state.gridOrder }),
+      }).catch(() => {}); // no server running (file://): localStorage still has the data
+    }, 300);
+  }
+  async function loadFromDisk() {
+    try {
+      const r = await fetch("/api/planner");
+      if (!r.ok) return false;
+      const data = await r.json();
+      if (!Array.isArray(data.posts) || !data.posts.length) return false;
+      state.posts = data.posts;
+      state.gridOrder = Array.isArray(data.gridOrder) ? data.gridOrder : [];
+      state.posts.forEach(normalizeStages);
+      return true;
+    } catch {
+      return false;
+    }
   }
   function load() {
     try {
@@ -929,7 +956,10 @@
         save(); render(); toast("Grid sorted by publish date.");
       }
       if (act === "clearGrid") { state.gridOrder = []; save(); render(); toast("Grid preview emptied — posts kept in the calendar."); }
-      if (act === "reset") { seed(); render(); toast("Demo data restored."); }
+      if (act === "reset") {
+        if (!confirm("Erase ALL posts and restore the demo data? Export first if you want to keep them.")) return;
+        seed(); render(); toast("Demo data restored.");
+      }
     });
     $("#importFile").addEventListener("change", (e) => {
       if (e.target.files[0]) importJSON(e.target.files[0]);
@@ -1059,7 +1089,13 @@
   }
 
   /* ---------------- boot ---------------- */
-  if (!load() || !state.posts.length) seed();
-  bind();
-  render();
+  (async () => {
+    load();
+    if (!state.posts.length) {
+      if (await loadFromDisk()) save(); // restore the browser copy too
+      else seed();
+    }
+    bind();
+    render();
+  })();
 })();

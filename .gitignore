@@ -2,3 +2,5 @@ config.local.js
 node_modules/
 .DS_Store
 Thumbs.db
+data/planner.json
+data/planner.json.tmp

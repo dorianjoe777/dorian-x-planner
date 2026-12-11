@@ -423,8 +423,8 @@ textarea { resize: vertical; }
 
 /* ============ RESPONSIVE ============ */
 @media (max-width: 1180px) {
-  .layout { grid-template-columns: 1fr; }
-  .grid-pane { position: static; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .grid-pane { position: static; width: 100%; max-width: 400px; justify-self: center; }
   .search-wrap input { width: 130px; }
 }
 @media (max-width: 720px) {

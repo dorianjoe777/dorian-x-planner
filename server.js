@@ -85,6 +85,34 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // --- planner copy on disk (data/planner.json) ---
+  if (req.url === "/api/planner" && (req.method === "GET" || req.method === "PUT")) {
+    const file = path.join(ROOT, "data", "planner.json");
+    if (req.method === "GET") {
+      return fs.readFile(file, "utf8", (err, txt) => {
+        res.writeHead(err ? 404 : 200, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(err ? "{}" : txt);
+      });
+    }
+    let body = "";
+    req.on("data", (c) => (body += c));
+    req.on("end", () => {
+      try {
+        JSON.parse(body);
+      } catch {
+        res.writeHead(400, { "Content-Type": "application/json" });
+        return res.end(JSON.stringify({ error: "invalid JSON body" }));
+      }
+      // write to a temp file first, then rename, so a crash cannot leave a half-written copy
+      fs.writeFile(file + ".tmp", body, (err) => {
+        if (!err) fs.rename(file + ".tmp", file, () => {});
+        res.writeHead(err ? 500 : 200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ ok: !err }));
+      });
+    });
+    return;
+  }
+
   // --- static files ---
   const urlPath = decodeURIComponent(req.url.split("?")[0]);
   let file = path.normalize(path.join(ROOT, urlPath === "/" ? "index.html" : urlPath));
