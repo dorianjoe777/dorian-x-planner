@@ -1,16 +1,48 @@
 {
   "version": 1,
   "artist": "Dorian X",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-12-11",
   "stageDefinitions": [
-    { "id": "idea", "label": "Idea", "order": 1 },
-    { "id": "script", "label": "Script / Lyrics", "order": 2 },
-    { "id": "visual", "label": "Visual Design", "order": 3 },
-    { "id": "production", "label": "Production / Generation", "order": 4 },
-    { "id": "editing", "label": "Editing", "order": 5 },
-    { "id": "review", "label": "Review / Approval", "order": 6 },
-    { "id": "scheduled", "label": "Scheduled", "order": 7 },
-    { "id": "published", "label": "Published", "order": 8 }
+    {
+      "id": "idea",
+      "label": "Idea",
+      "order": 1
+    },
+    {
+      "id": "script",
+      "label": "Script / Lyrics",
+      "order": 2
+    },
+    {
+      "id": "visual",
+      "label": "Visual Design",
+      "order": 3
+    },
+    {
+      "id": "production",
+      "label": "Production / Generation",
+      "order": 4
+    },
+    {
+      "id": "editing",
+      "label": "Editing",
+      "order": 5
+    },
+    {
+      "id": "review",
+      "label": "Review / Approval",
+      "order": 6
+    },
+    {
+      "id": "scheduled",
+      "label": "Scheduled",
+      "order": 7
+    },
+    {
+      "id": "published",
+      "label": "Published",
+      "order": 8
+    }
   ],
   "ideas": [
     {
@@ -22,8 +54,15 @@
       "type": "Lyric video",
       "isFirstRelease": true,
       "createdAt": "2026-11-22",
-      "status": "reference-collected",
-      "tags": ["lyric-video", "first-single", "opus-5.5", "pixel-art", "retro-web", "kinetic-typography"],
+      "status": "draft",
+      "tags": [
+        "lyric-video",
+        "first-single",
+        "opus-5.5",
+        "pixel-art",
+        "retro-web",
+        "kinetic-typography"
+      ],
       "reference": {
         "label": "motionvideo.xyz — \"LINE GO UP [m/v]\" (pixel-art line-chart lyric video)",
         "url": "https://motionvideo.xyz/videos/anjmaxx-54da10",
@@ -49,7 +88,212 @@
           "date": "2026-11-22",
           "text": "Reference prompt stored for Opus 5.5. Reference clip: https://motionvideo.xyz/videos/anjmaxx-54da10 — pixel-art characters riding a rising line chart, graph-paper bg, chunky offset type, fake player chrome. Thumbnail saved at assets/thumbs/respirarte-line-go-up.png. Next: paste final Respirarte lyrics into the prompt, then generate."
         }
-      ]
+      ],
+      "stageDue": {}
+    },
+    {
+      "id": "p7hgwp93ozw",
+      "title": "Respirarte — lyric video (Opus 5.5 prompt)",
+      "release": "Respirarte",
+      "song": "Respirarte",
+      "artist": "Dorian X",
+      "type": "reel",
+      "status": "draft",
+      "createdAt": "2026-11-25",
+      "date": "2026-11-25",
+      "referencePrompt": "Reference prompt for the lyric video. Motion ref: motionvideo.xyz/videos/anjmaxx-54da10\n#Respirarte #DorianX",
+      "stages": {
+        "idea": 100,
+        "script": 20,
+        "visual": 0,
+        "production": 0,
+        "editing": 0,
+        "review": 0,
+        "scheduled": 0,
+        "published": 0
+      },
+      "stageDue": {
+        "idea": "2026-11-17",
+        "script": "2026-11-28"
+      },
+      "notes": []
+    },
+    {
+      "id": "pk8r2equozw",
+      "title": "Cover art reveal",
+      "release": "Respirarte",
+      "song": "Respirarte",
+      "artist": "Dorian X",
+      "type": "carousel",
+      "status": "draft",
+      "createdAt": "2026-11-27",
+      "date": "2026-11-27",
+      "referencePrompt": "Swipe → the cover for Respirarte. Out everywhere soon.",
+      "stages": {
+        "idea": 100,
+        "script": 100,
+        "visual": 100,
+        "production": 45,
+        "editing": 0,
+        "review": 0,
+        "scheduled": 0,
+        "published": 0
+      },
+      "stageDue": {
+        "production": "2026-11-22"
+      },
+      "notes": []
+    },
+    {
+      "id": "pfgvf08uozw",
+      "title": "Studio snippet",
+      "release": "Respirarte",
+      "song": "Respirarte",
+      "artist": "Dorian X",
+      "type": "reel",
+      "status": "draft",
+      "createdAt": "2026-11-29",
+      "date": "2026-11-29",
+      "referencePrompt": "Behind the mix. 15s cut for stories + reels.",
+      "stages": {
+        "idea": 100,
+        "script": 100,
+        "visual": 100,
+        "production": 100,
+        "editing": 100,
+        "review": 70,
+        "scheduled": 0,
+        "published": 0
+      },
+      "stageDue": {
+        "review": "2026-11-24"
+      },
+      "notes": []
+    },
+    {
+      "id": "p07ijkkbozw",
+      "title": "Pre-save link",
+      "release": "Respirarte",
+      "song": "Respirarte",
+      "artist": "Dorian X",
+      "type": "post",
+      "status": "scheduled",
+      "createdAt": "2026-12-01",
+      "date": "2026-12-01",
+      "referencePrompt": "Pre-save Respirarte — link in bio.",
+      "stages": {
+        "idea": 100,
+        "script": 100,
+        "visual": 100,
+        "production": 100,
+        "editing": 100,
+        "review": 100,
+        "scheduled": 100,
+        "published": 0
+      },
+      "stageDue": {
+        "published": "2026-11-29"
+      },
+      "notes": []
+    },
+    {
+      "id": "phrin5m9ozw",
+      "title": "Lyric teaser #1",
+      "release": "Respirarte",
+      "song": "Respirarte",
+      "artist": "Dorian X",
+      "type": "story",
+      "status": "idea",
+      "createdAt": "2026-12-03",
+      "date": "2026-12-03",
+      "referencePrompt": "First line of the chorus as a story teaser.",
+      "stages": {
+        "idea": 100,
+        "script": 0,
+        "visual": 0,
+        "production": 0,
+        "editing": 0,
+        "review": 0,
+        "scheduled": 0,
+        "published": 0
+      },
+      "stageDue": {
+        "script": "2026-11-27"
+      },
+      "notes": []
+    },
+    {
+      "id": "pk550lpmozw",
+      "title": "Release day poster",
+      "release": "Respirarte",
+      "song": "Respirarte",
+      "artist": "Dorian X",
+      "type": "post",
+      "status": "idea",
+      "createdAt": "2026-12-05",
+      "date": "2026-12-05",
+      "referencePrompt": "IT IS HERE. Respirarte out now.",
+      "stages": {
+        "idea": 60,
+        "script": 0,
+        "visual": 0,
+        "production": 0,
+        "editing": 0,
+        "review": 0,
+        "scheduled": 0,
+        "published": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "pajlcv98ozw",
+      "title": "Fan reaction repost",
+      "release": "Respirarte",
+      "song": "Respirarte",
+      "artist": "Dorian X",
+      "type": "carousel",
+      "status": "draft",
+      "createdAt": "2026-11-22",
+      "referencePrompt": "Collect reactions after release.",
+      "stages": {
+        "idea": 100,
+        "script": 100,
+        "visual": 25,
+        "production": 0,
+        "editing": 0,
+        "review": 0,
+        "scheduled": 0,
+        "published": 0
+      },
+      "stageDue": {
+        "visual": "2026-12-02"
+      },
+      "notes": []
+    },
+    {
+      "id": "pynpounpozw",
+      "title": "Thank you message",
+      "release": "Respirarte",
+      "song": "Respirarte",
+      "artist": "Dorian X",
+      "type": "story",
+      "status": "draft",
+      "createdAt": "2026-11-22",
+      "referencePrompt": "Thank-you story for day-one listeners.",
+      "stages": {
+        "idea": 100,
+        "script": 60,
+        "visual": 0,
+        "production": 0,
+        "editing": 0,
+        "review": 0,
+        "scheduled": 0,
+        "published": 0
+      },
+      "stageDue": {
+        "script": "2026-11-21"
+      },
+      "notes": []
     }
   ]
 }
