@@ -187,22 +187,26 @@
      Jev probabilities decide how strongly each piece competes for
      its category's best days; slot order (your order) stays monotone.
      No randomness anywhere.                                        */
-  function place(items, range, existingPosts) {
+  function place(items, range, existingPosts, only) {
     const from = parseISO(range.from), to = parseISO(range.to);
     const release = range.release ? parseISO(range.release) : null;
     const days = [];
     for (let d = new Date(from); d <= to; d.setDate(d.getDate() + 1)) days.push(new Date(d));
     const total = Math.max(1, days.length - 1);
 
-    items.forEach((it) => { delete it.date; delete it.dayScore; }); // re-placement starts clean
-    const load = {}; // iso → posts already there (existing + placed)
+    // `only` = the pieces to re-place; every other piece keeps its date
+    const keep = only ? new Set(items.filter((x) => !only.includes(x) && x.date)) : new Set();
+    items.forEach((it) => { if (!keep.has(it)) { delete it.date; delete it.dayScore; } });
+    const load = {}; // iso → posts already there (existing + kept + placed)
     (existingPosts || []).forEach((p) => { if (p.date) load[p.date] = (load[p.date] || 0) + 1; });
+    keep.forEach((x) => { load[x.date] = (load[x.date] || 0) + 1; });
 
     const typeKeyOf = (p) =>
       p.typeId || (C.TYPES.find((t) => t.name === p.typeLabel) || {}).id || null;
 
     let prevISO = range.from;
     items.forEach((it) => {
+      if (keep.has(it)) { prevISO = it.date; return; }
       const t = C.typeById(it.typeId) || { cat: it.cat, cadence: 3 };
       const cat = C.CATS[t.cat] || C.CATS[it.cat];
       const strength = 0.75 + 0.75 * (it.probability ?? 0.5); // Jev score → day competition

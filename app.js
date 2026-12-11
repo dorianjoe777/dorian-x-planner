@@ -831,7 +831,7 @@
         otherNames: labPlan.items.filter((x) => x !== item).map((x) => x.typeName),
         onStatus: (s) => ($("#labStatus").textContent = s),
       });
-      window.JEV.place(labPlan.items, { from, to, release: $("#labRelease").value || null }, state.posts);
+      window.JEV.place(labPlan.items, { from, to, release: $("#labRelease").value || null }, state.posts, [item]);
       labPlan.items.sort((a, b) => a.date.localeCompare(b.date) || a.slot - b.slot);
       renderLabResults(labPlan);
       $("#labStatus").textContent = `Slot #${slotIdx + 1} → ${item.typeName}. Dates re-placed deterministically.`;
